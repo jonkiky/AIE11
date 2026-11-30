@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Think Like a CEO — Evaluation Report</title>
+  <style>
+    :root { color-scheme: light; --ink:#17243b; --muted:#56647b; --line:#dce3ed; --brand:#364cc0; --surface:#f3f6fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--surface); color:var(--ink); font:15px/1.6 system-ui,-apple-system,sans-serif; }
+    header { background:#162540; color:white; padding:40px max(24px,calc((100vw - 1180px)/2)); }
+    .eyebrow { color:#c5d0ff; font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+    h1 { font-size:clamp(26px,4vw,40px); line-height:1.2; margin:8px 0; letter-spacing:-.03em; }
+    header p { color:#d4dded; margin:8px 0; }
+    main { max-width:1228px; margin:auto; padding:28px 24px 60px; }
+    .notice { padding:14px 18px; border:1px solid #b5c5f6; border-radius:10px; background:#eef2ff; margin-bottom:20px; }
+    .stats { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+    .stat { padding:18px; background:white; border:1px solid var(--line); border-radius:12px; }
+    .stat strong { display:block; font-size:30px; line-height:1.2; }
+    .stat span,.muted { color:var(--muted); font-size:13px; }
+    .toolbar { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-bottom:18px; }
+    label { display:grid; gap:5px; font-weight:600; font-size:13px; }
+    .search { flex:1; min-width:200px; }
+    input,select,button { font:inherit; border:1px solid #aab7ca; border-radius:7px; padding:10px 12px; background:white; color:var(--ink); }
+    input:focus,select:focus,button:focus,summary:focus { outline:3px solid #9baeff; outline-offset:2px; }
+    button { cursor:pointer; }
+    .button { background:var(--brand); border-color:var(--brand); color:white; }
+    .case { margin-bottom:12px; background:white; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .case > summary { cursor:pointer; display:grid; grid-template-columns:72px minmax(0,1fr) auto auto; gap:14px; align-items:center; padding:19px 20px; list-style:none; }
+    .case > summary::-webkit-details-marker { display:none; }
+    .case > summary::before { content:none; }
+    .case[open] > summary { background:#f8faff; border-bottom:1px solid var(--line); }
+    .case-id { color:var(--muted); font-size:12px; font-weight:700; overflow-wrap:anywhere; }
+    .question { font-weight:650; }
+    .score { min-width:62px; text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+    .pill { font-size:11px; font-weight:800; text-transform:uppercase; border-radius:99px; padding:4px 10px; white-space:nowrap; }
+    .passed { background:#def3e9; color:#145d40; }
+    .failed { background:#ffe4e3; color:#972e30; }
+    .error { background:#fff0d5; color:#7a4800; }
+    .pending { background:#e8edf5; color:#40516d; }
+    .content { padding:22px; }
+    .comparison { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .panel { min-width:0; background:#f7f9fc; border:1px solid var(--line); padding:16px; border-radius:9px; margin-bottom:18px; }
+    h2 { font-size:18px; margin:0 0 12px; }
+    h3 { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; margin:0 0 9px; }
+    p { margin:0 0 12px; }
+    .text { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px; }
+    .metric { padding:14px; border:1px solid var(--line); border-radius:9px; }
+    .metric strong { float:right; }
+    progress { width:100%; height:8px; accent-color:var(--brand); display:block; margin-top:9px; }
+    .check { border-top:1px solid var(--line); padding:14px 0; }
+    .check p { margin:6px 0; }
+    .check .pill { display:inline-block; margin-right:8px; }
+    .meta { color:var(--muted); font-size:12px; overflow-wrap:anywhere; margin-top:12px; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; }
+    footer { margin-top:24px; color:var(--muted); font-size:12px; }
+    .empty { text-align:center; padding:45px; background:white; border:1px dashed #aab7ca; border-radius:10px; }
+    @media(max-width:900px) { .stats { grid-template-columns:repeat(3,1fr); } }
+    @media(max-width:600px) { main { padding:18px 14px 40px; } header { padding:26px 18px; } .stats { grid-template-columns:repeat(2,1fr); } .comparison,.metrics { grid-template-columns:1fr; } .case > summary { grid-template-columns:1fr auto; gap:8px; padding:15px; } .case-id { grid-column:1; } .question { grid-column:1/-1; grid-row:2; } .score { grid-column:1; text-align:left; } .pill { justify-self:end; } .content { padding:16px; } }
+    @media print { header { background:white; color:black; padding:20px; } header p,.eyebrow { color:#333; } .toolbar { display:none; } .case { break-inside:avoid; } main { max-width:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Think Like a CEO · Course Assistant</div>
+    <h1>Evaluation report</h1>
+    <p>Reference answers, actual responses, and evidence behind each judge decision.</p>
+    <p id="run-meta"></p>
+  </header>
+  <main>
+    <div class="notice" id="notice" role="status"></div>
+    <section class="stats" id="stats" aria-label="Evaluation summary"></section>
+    <div class="toolbar">
+      <label class="search">Search cases<input id="search" type="search" placeholder="Question, answer, or explanation…"></label>
+      <label>Status<select id="status"><option value="all">All statuses</option><option value="passed">Passed</option><option value="failed">Failed</option><option value="error">Execution error</option><option value="pending">Not evaluated</option></select></label>
+      <label>Sort<select id="sort"><option value="original">Original order</option><option value="low">Lowest score first</option><option value="high">Highest score first</option></select></label>
+      <button id="expand" type="button">Expand visible cases</button>
+      <button id="download" class="button" type="button">Download JSON</button>
+    </div>
+    <p id="count" class="muted" aria-live="polite"></p>
+    <section id="cases" aria-label="Evaluation cases"></section>
+    <footer id="footer"></footer>
+  </main>
+  <script id="evaluation-data" type="application/json">__EVAL_DATA__</script>
+  <script>
+    const data = JSON.parse(document.getElementById('evaluation-data').textContent);
+    const $ = id => document.getElementById(id);
+    const labels = {passed:'Passed',failed:'Failed',error:'Execution error',pending:'Not evaluated'};
+    const node = (tag, text, className) => { const result = document.createElement(tag); if (text !== undefined && text !== null) result.textContent = String(text); if (className) result.className = className; return result; };
+    const panel = (title, text) => { const el = node('section', undefined, 'panel'); el.append(node('h3',title),node('div',text,'text')); return el; };
+    const pill = status => node('span', labels[status], 'pill '+status);
+    $('run-meta').textContent = `Run ${data.run_id} · Judge: ${data.config.judge_model} · ${data.started_at}`;
+    const summary = data.summary;
+    const cards = [['Cases',summary.total_cases],['Passed',summary.passed],['Failed',summary.failed],['Errors',summary.error],['Pass among judged',summary.pass_rate === null ? '—' : (summary.pass_rate*100).toFixed(1)+'%'],['Average score',summary.average_score === null ? '—' : summary.average_score.toFixed(1)+'/100']];
+    for (const [label,value] of cards) { const card = node('div',undefined,'stat'); card.append(node('strong',value),node('span',label)); $('stats').append(card); }
+    const states = {preview:'Preview — no model calls were made. All cases below are awaiting evaluation.',running:'Evaluation in progress. Refresh this file to see newly saved results.',completed:'Evaluation complete.',error:'Evaluation stopped on an execution error. Completed results are preserved.',interrupted:'Evaluation interrupted. Completed results are preserved.'};
+    $('notice').textContent = `${states[data.state]} ${summary.judged_cases}/${summary.total_cases} judged; ${summary.pending} not evaluated.`+(data.run_error ? ' '+data.run_error : '');
+    $('footer').textContent = `Pass rule: mean score ≥ ${data.config.pass_score}, correctness ≥ ${data.config.correctness_threshold}, and no major contradictions. The pass rate counts judged cases only; errors and pending cases are listed separately. Scores are LLM assessments against the reference answers.`;
+    let expanded = false;
+    function render() {
+      const query = $('search').value.toLowerCase().trim();
+      let visible = data.results.filter(item => ($('status').value === 'all' || item.status === $('status').value) && JSON.stringify(item).toLowerCase().includes(query));
+      const direction = $('sort').value;
+      if (direction !== 'original') visible = [...visible].sort((a,b) => { if (a.score === null) return b.score === null ? 0 : 1; if (b.score === null) return -1; return direction === 'low' ? a.score-b.score : b.score-a.score; });
+      $('cases').replaceChildren();
+      $('count').textContent = `${visible.length} of ${data.results.length} cases shown · Select a question to inspect the evidence`;
+      if (!visible.length) $('cases').append(node('div','No cases match these filters.','empty'));
+      for (const item of visible) {
+        const row = node('details',undefined,'case'); row.open = expanded;
+        const heading = node('summary'); heading.append(node('span','Case '+item.id,'case-id'),node('span',item.prompt,'question'),node('span',item.score === null ? '—' : item.score+'/100','score'),pill(item.status));
+        const body = node('div',undefined,'content');
+        const comparison = node('div',undefined,'comparison'); comparison.append(panel('Reference answer',item.expected_output),panel('Actual answer',item.actual_output === null ? 'No answer recorded yet.' : item.actual_output)); body.append(comparison);
+        if (item.judgment) {
+          const assessment = item.judgment;
+          const metrics = node('div',undefined,'metrics');
+          for (const [label,key] of [['Semantic match','semantic_match_score'],['Completeness','completeness_score'],['Correctness','correctness_score']]) { const metric = node('div',undefined,'metric'); metric.append(node('strong',assessment[key]+'/100'),node('span',label)); const bar = node('progress'); bar.max=100; bar.value=assessment[key]; bar.setAttribute('aria-label',label+': '+assessment[key]); metric.append(bar); metrics.append(metric); }
+          body.append(metrics,panel('Judge explanation',assessment.comparison_summary));
+          if (assessment.major_contradictions.length) body.append(panel('Major contradictions',assessment.major_contradictions.join('\n')));
+          body.append(node('h2','Evidence checks'));
+          for (const check of assessment.checks) { const el=node('div',undefined,'check'); const title=node('div'); title.append(pill(check.pass ? 'passed':'failed'),node('strong',check.id)); el.append(title,node('p','Expected: '+check.expected_evidence,'text'),node('p','Actual: '+check.actual_evidence,'text'),node('p',check.notes,'text')); body.append(el); }
+          body.append(panel('Suggested improvement',assessment.suggested_improvement));
+        } else if (item.error) { body.append(panel('Execution error',`${item.error.stage} · ${item.error.type}\n${item.error.message}`)); }
+        else body.append(panel('Awaiting evaluation','No judge result is recorded for this case.'));
+        if (item.response) { const details=node('details'); details.append(node('summary','Sources and assistant trace'),node('pre',JSON.stringify({used_retrieval:item.response.used_retrieval,sources:item.response.sources,trace:item.response.trace},null,2))); body.append(details); }
+        body.append(node('div',`Answer source: ${item.answer_source} · Assistant: ${item.assistant_ms === null ? '—' : (item.assistant_ms/1000).toFixed(2)+'s'} · Judge: ${item.judge_ms === null ? '—' : (item.judge_ms/1000).toFixed(2)+'s'}`,'meta'));
+        if (item.judge_usage) { const usage=node('details'); usage.append(node('summary','Judge usage and model'),node('pre',JSON.stringify({model:item.judge_model_returned,usage:item.judge_usage},null,2))); body.append(usage); }
+        row.append(heading,body); $('cases').append(row);
+      }
+    }
+    for (const name of ['search','status','sort']) $(name).addEventListener(name === 'search' ? 'input' : 'change',render);
+    $('expand').addEventListener('click',() => { expanded=!expanded; $('expand').textContent=expanded ? 'Collapse visible cases':'Expand visible cases'; render(); });
+    $('download').addEventListener('click',() => { const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})); const link=node('a'); link.href=url; link.download='results.json'; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url),1000); });
+    render();
+  </script>
+</body>
+</html>

@@ -10,6 +10,51 @@
 
 ---
 
+## Run the current application and judge
+
+Run these commands from the `Week 2` directory. Requires `uv` and Python 3.12–3.14.
+
+**1. Setup**
+
+```sh
+uv sync
+cp .env.example .env  # First setup only; keep an existing .env
+```
+
+Set `OPENAI_API_KEY` in `.env`.
+
+**2. Build the course index before starting the server**
+
+```sh
+uv run python -m data_pipeline.ingest
+```
+
+Skip this if the index is already built and unchanged. Stop the server before ingesting.
+
+**3. Start the assistant — terminal 1**
+
+```sh
+uv run python -m agent_app
+```
+
+Open <http://127.0.0.1:8000/>. API docs: <http://127.0.0.1:8000/docs>.
+
+**4. Run the judge — terminal 2**
+
+```sh
+uv run python -m eval.run eval/evals.json
+```
+
+`eval/judge.py` is a helper; run it through `eval.run`. Add `--limit 1` to try one case.
+Open the generated `eval/runs/<timestamp>/report.html` to view results.
+
+More options: [Evaluation](eval/README.md) · [Data pipeline](data_pipeline/README.md).
+
+---
+
+<details>
+<summary>Original challenge instructions (starter version)</summary>
+
 ## Overview
 
 > **Read first:** [`03_The_Agent_Harness/README.md`](../../03_The_Agent_Harness/README.md) and [`04_Agentic_Search/README.md`](../../04_Agentic_Search/README.md) for setup, and work through `Agentic_RAG_From_Scratch.ipynb` before you start here.
@@ -319,3 +364,5 @@ Post **your repo link and Loom** in [Maven](https://maven.com/aimakerspace/ai-en
 ---
 
 Everything after this week assumes you have an agent that decides when to retrieve, lives behind an API that returns typed data, can say where its answer came from, and that you know which stage to look at when it's wrong. **That's the whole deliverable.**
+
+</details>
